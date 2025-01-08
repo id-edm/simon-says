@@ -95,12 +95,11 @@ body {
   color: #ffffff;
   background-color: #000000;
   border: none;
-  border-radius: 5px;
   cursor: pointer;
   box-shadow: 0 4px #648703ad;
   border-radius: 12px;
   padding: 12px 20px;
-  transition: 0.3s ease;
+  transition: 0.1s ease;
 }
 
 .level__label:hover {
@@ -113,6 +112,7 @@ body {
   background-color: #313107;
   color: #e6e4e4;
   transform: scale(0.95);
+  box-shadow: 0 0 #648703ad;
 }
 
 input[type=radio]:checked+label {
@@ -140,7 +140,7 @@ input[type=radio] {
   border-radius: 5px;
   cursor: pointer;
   box-shadow: 0 4px #648703ad;
-  transition: background-color 0.3s ease;
+  transition: 0.1s ease;
 }
 
 .keyboard__button:hover {
@@ -152,21 +152,22 @@ input[type=radio] {
 .keyboard__button:active {
   background-color: #313107;
   color: #e6e4e4;
+  box-shadow: 0 0 #648703ad;
   transform: scale(0.95);
 }
 
 .controls__button {
-  padding: 15px;
+  padding: 20px 35px;
   font-family: Titillium;
-  font-size: 16px;
+  font-size: 20px;
   letter-spacing: 1px;
   color: #ffffff;
   background-color: #000;
   border: none;
-  border-radius: 5px;
+  border-radius: 12px;
   cursor: pointer;
   box-shadow: 0 4px #648703ad;
-  transition: background-color 0.3s ease;
+  transition: 0.1s ease;
 }
 
 .controls__button:hover {
@@ -178,5 +179,6 @@ input[type=radio] {
 .controls__button:active {
   background-color: #313107;
   color:#e6e4e4;
+  box-shadow: 0 0 #648703ad;
   transform: scale(0.95);
 }
