@@ -182,3 +182,10 @@ input[type=radio] {
   box-shadow: 0 0 #648703ad;
   transform: scale(0.95);
 }
+
+.keyboard__button.active {
+  background-color: #c0930c;
+  color:#e6e4e4;
+  box-shadow: 0 0 #648703ad;
+  transform: scale(0.95);
+}

@@ -1,21 +1,30 @@
 
 const level = [
   {
-    description: 'easy',
-    answer: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+    name: 'easy',
+    description: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
   },
   {
-    description: 'medium',
-    answer: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
+    name: 'medium',
+    description: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
   },
   {
-    description: 'hard',
-    answer: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
+    name: 'hard',
+    description: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
   }
 ]
 
+const keyMap = level.reduce((map, lvl) => {
+  lvl.description.forEach((key) => {
+    map[key.toUpperCase()] = key;
+  });
+  return map;
+}, {});
+
+console.log(keyMap)
+
 const createGame = (levelGame = 'easy') => {
-  const selectedLevel = level.find(level => level.description === levelGame);
+  const selectedLevel = level.find(level => level.name === levelGame);
   if (!selectedLevel) {
     console.error('Уровень сложности не найден.');
     return;
@@ -42,20 +51,20 @@ const createGame = (levelGame = 'easy') => {
   containerSettings.appendChild(choiceLevel);
 
   level.forEach(level => {
-    const inputId = `level-${level.description}`;
+    const inputId = `level-${level.name}`;
     const levelInput = document.createElement('input');
     levelInput.type = 'radio';
     levelInput.name = 'level';
     levelInput.id = inputId;
-    levelInput.value = level.description;
+    levelInput.value = level.name;
     levelInput.classList.add('level__input');
-    if (level.description === 'easy') {
+    if (level.name === 'easy') {
       levelInput.checked = true;
     }
 
     const levelLabel = document.createElement('label');
     levelLabel.htmlFor = inputId;
-    levelLabel.textContent = level.description.toUpperCase();
+    levelLabel.textContent = level.name.toUpperCase();
     levelLabel.classList.add('level__label');
 
     choiceLevel.appendChild(levelInput);
@@ -63,7 +72,8 @@ const createGame = (levelGame = 'easy') => {
 
     levelInput.addEventListener('change', () => {
       if (levelInput.checked) {
-        updateKeyboard(level.answer);
+        updateKeyboard(level.description);
+        bindKeyboard();
       }
     });
   });
@@ -73,6 +83,7 @@ const createGame = (levelGame = 'easy') => {
     symbols.forEach(symbol => {
       const button = document.createElement('button');
       button.textContent = symbol;
+      button.setAttribute('data-key', symbol.toUpperCase());
       button.classList.add('keyboard__button', 'btn-reset');
       containerKeyboard.appendChild(button);
     });
@@ -86,7 +97,7 @@ const createGame = (levelGame = 'easy') => {
   containerKeyboard.classList.add('container__keyboard');
   containerApp.appendChild(containerKeyboard);
 
-  selectedLevel.answer.forEach(symbol => {
+  selectedLevel.description.forEach(symbol => {
     const button = document.createElement('button');
     button.textContent = symbol;
     button.classList.add('keyboard__button', 'btn-reset');
@@ -106,7 +117,41 @@ const createGame = (levelGame = 'easy') => {
   gameControls.textContent = ('Start').toUpperCase();
   containerControls.appendChild(gameControls);
 
+  const bindKeyboard = () => {
+    const keyboardContainer = document.querySelector('.container__keyboard');
+  
+    if (!keyboardContainer) {
+      console.error('Контейнер клавиатуры не найден.');
+      return;
+    }
+  
+    const buttonsKey = Array.from(keyboardContainer.querySelectorAll('.keyboard__button'));
+  
+    const handleKeydown = (event) => {
+      const key = event.key.toUpperCase();
+  
+      buttonsKey.forEach((button) => {
+        if (button.textContent.toUpperCase() === key) {
+          button.classList.add('active');
+        }
+      });
+    };
+  
+    const handleKeyup = (event) => {
+      const key = event.key.toUpperCase();
+  
+      buttonsKey.forEach((button) => {
+        if (button.textContent.toUpperCase() === key) {
+          button.classList.remove('active');
+        }
+      });
+    };
+  
+    document.addEventListener('keydown', handleKeydown);
+    document.addEventListener('keyup', handleKeyup);
+  };
 
+  bindKeyboard();
 };
 
 createGame();
