@@ -1,40 +1,112 @@
 
 const level = [
-    {
-        description: 'easy',
-        answer: ['0','1','2','3','4','5','6','7','8','9']
-    },
-    {
-        description: 'medium',
-        answer: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
-    },
-    {
-        description: 'hard',
-        answer: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
-    }
+  {
+    description: 'easy',
+    answer: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+  },
+  {
+    description: 'medium',
+    answer: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
+  },
+  {
+    description: 'hard',
+    answer: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
+  }
 ]
 
-const createGame = (levelGame) => {
-    const selectedLevel = level.find(level => level.description === levelGame);
-    if (!selectedLevel) {
-        console.error('Уровень сложности не найден.');
-        return;
+const createGame = (levelGame = 'easy') => {
+  const selectedLevel = level.find(level => level.description === levelGame);
+  if (!selectedLevel) {
+    console.error('Уровень сложности не найден.');
+    return;
+  }
+
+  const containerApp = document.createElement('div');
+  containerApp.classList.add('container__app');
+  document.body.appendChild(containerApp);
+
+  const containerTitle = document.createElement('div');
+  containerTitle.classList.add('container__title');
+  containerApp.appendChild(containerTitle);
+  const title = document.createElement('h1');
+  title.classList.add('title');
+  title.textContent = ('Simon - Says');
+  containerTitle.appendChild(title);
+
+  const containerSettings = document.createElement('div');
+  containerSettings.classList.add('container__settings');
+  containerApp.appendChild(containerSettings);
+
+  const choiceLevel = document.createElement('div');
+  choiceLevel.classList.add('choice__level');
+  containerSettings.appendChild(choiceLevel);
+
+  level.forEach(level => {
+    const inputId = `level-${level.description}`;
+    const levelInput = document.createElement('input');
+    levelInput.type = 'radio';
+    levelInput.name = 'level';
+    levelInput.id = inputId;
+    levelInput.value = level.description;
+    levelInput.classList.add('level__input');
+    if (level.description === 'easy') {
+      levelInput.checked = true;
     }
 
-    const containerApp = document.createElement('div');
-    containerApp.classList.add('container__app');
-    document.body.appendChild(containerApp);
+    const levelLabel = document.createElement('label');
+    levelLabel.htmlFor = inputId;
+    levelLabel.textContent = level.description.toUpperCase();
+    levelLabel.classList.add('level__label');
 
-    const containerKeyboard = document.createElement('div');
-    containerKeyboard.classList.add('container__keyboard');
-    containerApp.appendChild(containerKeyboard);
+    choiceLevel.appendChild(levelInput);
+    choiceLevel.appendChild(levelLabel);
 
-    selectedLevel.answer.forEach(symbol => {
-        const button = document.createElement('button');
-        button.textContent = symbol;
-        button.classList.add('keyboard__button');
-        containerKeyboard.appendChild(button);
+    levelInput.addEventListener('change', () => {
+      if (levelInput.checked) {
+        updateKeyboard(level.answer);
+      }
     });
+  });
+
+  const updateKeyboard = (symbols) => {
+    containerKeyboard.innerHTML = '';
+    symbols.forEach(symbol => {
+      const button = document.createElement('button');
+      button.textContent = symbol;
+      button.classList.add('keyboard__button', 'btn-reset');
+      containerKeyboard.appendChild(button);
+    });
+  };
+
+  const outputResult = document.createElement('div');
+  outputResult.classList.add('output__result');
+  containerSettings.appendChild(outputResult);
+
+  const containerKeyboard = document.createElement('div');
+  containerKeyboard.classList.add('container__keyboard');
+  containerApp.appendChild(containerKeyboard);
+
+  selectedLevel.answer.forEach(symbol => {
+    const button = document.createElement('button');
+    button.textContent = symbol;
+    button.classList.add('keyboard__button', 'btn-reset');
+    containerKeyboard.appendChild(button);
+  });
+
+  const containerControls = document.createElement('div');
+  containerControls.classList.add('container__controls');
+  containerApp.appendChild(containerControls);
+
+  const roundCounter = document.createElement('div');
+  roundCounter.classList.add('round__counter');
+  containerControls.appendChild(roundCounter);
+
+  const gameControls = document.createElement('button');
+  gameControls.classList.add('controls__button', 'btn-reset');
+  gameControls.textContent = ('Start').toUpperCase();
+  containerControls.appendChild(gameControls);
+
+
 };
 
-createGame('medium');
+createGame();
