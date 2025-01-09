@@ -119,36 +119,48 @@ const createGame = (levelGame = 'easy') => {
 
   const bindKeyboard = () => {
     const keyboardContainer = document.querySelector('.container__keyboard');
-  
+
     if (!keyboardContainer) {
       console.error('Контейнер клавиатуры не найден.');
       return;
     }
-  
+
     const buttonsKey = Array.from(keyboardContainer.querySelectorAll('.keyboard__button'));
-  
-    const handleKeydown = (event) => {
-      const key = event.key.toUpperCase();
-  
+
+    const getKeyCode = (key) => {
+      let keyCode = key;
+      if (keyCode.startsWith('Digit')) {
+        keyCode = keyCode.slice(5);
+      } else if (keyCode.startsWith('Key')) {
+        keyCode = keyCode.slice(3);
+      }
+      return keyCode;
+    };
+
+    const handleKeyDown = (event) => {
+      const keyCode = getKeyCode(event.code);
+      console.log(keyCode);
+
       buttonsKey.forEach((button) => {
-        if (button.textContent.toUpperCase() === key) {
+        if (button.textContent.toUpperCase() === keyCode) {
           button.classList.add('active');
         }
       });
     };
-  
-    const handleKeyup = (event) => {
-      const key = event.key.toUpperCase();
-  
+
+    const handleKeyUp = (event) => {
+      const keyCode = getKeyCode(event.code);
+      console.log(keyCode);
+
       buttonsKey.forEach((button) => {
-        if (button.textContent.toUpperCase() === key) {
+        if (button.textContent.toUpperCase() === keyCode) {
           button.classList.remove('active');
         }
       });
     };
-  
-    document.addEventListener('keydown', handleKeydown);
-    document.addEventListener('keyup', handleKeyup);
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('keyup', handleKeyUp);
   };
 
   bindKeyboard();
