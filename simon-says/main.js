@@ -88,29 +88,30 @@ const createGame = (levelGame = 'easy') => {
     });
   };
 
+  const containerOutputResult = document.createElement('div');
+  containerOutputResult.classList.add('container__output');
+  containerApp.appendChild(containerOutputResult);
+
   const outputResult = document.createElement('div');
   outputResult.classList.add('output__result');
-  containerSettings.appendChild(outputResult);
+  containerOutputResult.appendChild(outputResult);
+
+  const outputLabel = document.createElement('label')
+	outputLabel.setAttribute('for', 'sequence')
+  outputLabel.classList.add('output__label')
+	containerOutputResult.appendChild(outputLabel)
+
+	const outputInput = document.createElement('input')
+	outputInput.setAttribute('id', 'sequence')
+	outputInput.setAttribute('type', 'text')
+  outputInput.setAttribute('placeholder', 'Sequence result...');
+	outputInput.setAttribute('readonly', true)
+  outputInput.classList.add('output__input')
+	containerOutputResult.appendChild(outputInput)
 
   const containerKeyboard = document.createElement('div');
   containerKeyboard.classList.add('container__keyboard');
   containerApp.appendChild(containerKeyboard);
-
-  const containerKeyboardNumber = document.createElement('div');
-  containerKeyboardNumber.classList.add('container__keyboard-num');
-  containerKeyboard.appendChild(containerKeyboardNumber);
-
-  const containerKeyboardTop = document.createElement('div');
-  containerKeyboardTop.classList.add('container__keyboard-top');
-  containerKeyboard.appendChild(containerKeyboardTop);
-
-  const containerKeyboardMedium = document.createElement('div');
-  containerKeyboardMedium.classList.add('container__keyboard-medium');
-  containerKeyboard.appendChild(containerKeyboardMedium);
-
-  const containerKeyboardBottom = document.createElement('div');
-  containerKeyboardBottom.classList.add('container__keyboard-bottom');
-  containerKeyboard.appendChild(containerKeyboardBottom);
 
   selectedLevel.description.forEach(symbol => {
     const button = document.createElement('button');
@@ -119,13 +120,17 @@ const createGame = (levelGame = 'easy') => {
     containerKeyboard.appendChild(button);
   });
 
+  const containerRoundCounter = document.createElement('div');
+  containerRoundCounter.classList.add('container__round');
+  containerApp.appendChild(containerRoundCounter);
+  const roundCounter = document.createElement('span');
+  roundCounter.classList.add('round__counter');
+  roundCounter.textContent = ('Round 1/5')
+  containerRoundCounter.appendChild(roundCounter);
+
   const containerControls = document.createElement('div');
   containerControls.classList.add('container__controls');
   containerApp.appendChild(containerControls);
-
-  const roundCounter = document.createElement('div');
-  roundCounter.classList.add('round__counter');
-  containerControls.appendChild(roundCounter);
 
   const gameControls = document.createElement('button');
   gameControls.classList.add('controls__button', 'btn-reset');
