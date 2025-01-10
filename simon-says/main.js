@@ -6,11 +6,11 @@ const level = [
   },
   {
     name: 'medium',
-    description: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
+    description: ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z', 'X', 'C', 'V', 'B', 'N', 'M']
   },
   {
     name: 'hard',
-    description: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
+    description: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z', 'X', 'C', 'V', 'B', 'N', 'M']
   }
 ]
 
@@ -83,7 +83,6 @@ const createGame = (levelGame = 'easy') => {
     symbols.forEach(symbol => {
       const button = document.createElement('button');
       button.textContent = symbol;
-      button.setAttribute('data-key', symbol.toUpperCase());
       button.classList.add('keyboard__button', 'btn-reset');
       containerKeyboard.appendChild(button);
     });
@@ -96,6 +95,22 @@ const createGame = (levelGame = 'easy') => {
   const containerKeyboard = document.createElement('div');
   containerKeyboard.classList.add('container__keyboard');
   containerApp.appendChild(containerKeyboard);
+
+  const containerKeyboardNumber = document.createElement('div');
+  containerKeyboardNumber.classList.add('container__keyboard-num');
+  containerKeyboard.appendChild(containerKeyboardNumber);
+
+  const containerKeyboardTop = document.createElement('div');
+  containerKeyboardTop.classList.add('container__keyboard-top');
+  containerKeyboard.appendChild(containerKeyboardTop);
+
+  const containerKeyboardMedium = document.createElement('div');
+  containerKeyboardMedium.classList.add('container__keyboard-medium');
+  containerKeyboard.appendChild(containerKeyboardMedium);
+
+  const containerKeyboardBottom = document.createElement('div');
+  containerKeyboardBottom.classList.add('container__keyboard-bottom');
+  containerKeyboard.appendChild(containerKeyboardBottom);
 
   selectedLevel.description.forEach(symbol => {
     const button = document.createElement('button');
