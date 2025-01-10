@@ -55,6 +55,7 @@ body {
   justify-content: center;
   align-items: center;
   font-family: Monocraft;
+  user-select: none;
 }
 
 .container__app {
