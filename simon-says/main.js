@@ -132,10 +132,14 @@ const createGame = (levelGame = 'easy') => {
   containerControls.classList.add('container__controls');
   containerApp.appendChild(containerControls);
 
-  const gameControls = document.createElement('button');
-  gameControls.classList.add('controls__button', 'btn-reset');
-  gameControls.textContent = ('Start').toUpperCase();
-  containerControls.appendChild(gameControls);
+  const buttonNames = ['Start', 'Repeat', 'New Game']
+
+	buttonNames.forEach(name => {
+		const button = document.createElement('button')
+		button.classList.add('controls__button', 'btn-reset')
+		button.textContent = name.toUpperCase()
+		containerControls.appendChild(button)
+	})
 
   const bindKeyboard = () => {
     const keyboardContainer = document.querySelector('.container__keyboard');

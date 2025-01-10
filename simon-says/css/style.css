@@ -185,8 +185,14 @@ input[type=radio] {
   font-family: Titillium;
 }
 
+.container__controls {
+  display: flex;
+  gap: 15px;
+}
+
 .controls__button {
-  padding: 20px 35px;
+  max-width: 150px;
+  padding: 10px 35px;
   font-family: Titillium;
   font-size: 20px;
   letter-spacing: 1px;
