@@ -48,6 +48,11 @@ a {
   font-size: inherit;
 }
 
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 body {
   background-color: #e6dddd;
   height: 100vh;
@@ -122,12 +127,11 @@ body {
   box-shadow: 0 4px #648703ad;
   border-radius: 12px;
   padding: 12px 20px;
-  transition: 0.1s ease;
+  transition: 0.2s ease;
 }
 
 .level__label:hover {
   background-color: #76760d;
-  font-weight: 800;
   color: #000000;
 }
 
@@ -138,14 +142,14 @@ body {
   box-shadow: 0 0 #648703ad;
 }
 
-input[type=radio]:checked+label {
-  background-color: #76760d;
-  /* cursor: not-allowed; */
-  pointer-events: none;
-}
-
 input[type=radio] {
   display: none;
+}
+
+input[type = radio]:checked + label {
+  background-color: #c0930c;
+  box-shadow: 0 0 #648703ad;
+  pointer-events: none;
 }
 
 .keyboard__button {
@@ -168,7 +172,6 @@ input[type=radio] {
 
 .keyboard__button:hover {
   background-color: #76760d;
-  font-weight: 800;
   color: #000000;
 }
 
@@ -191,8 +194,11 @@ input[type=radio] {
 }
 
 .controls__button {
-  max-width: 150px;
-  padding: 10px 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 220px;
+  padding: 15px 35px;
   font-family: Titillium;
   font-size: 20px;
   letter-spacing: 1px;
@@ -207,7 +213,6 @@ input[type=radio] {
 
 .controls__button:hover {
   background-color: #76760d;
-  font-weight: 800;
   color: #000000;
 }
 
