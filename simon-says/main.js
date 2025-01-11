@@ -137,6 +137,13 @@ const createGame = () => {
 			const button = document.createElement("button");
 			button.textContent = symbol;
 			button.classList.add("keyboard__button", "btn-reset");
+			button.setAttribute("tabindex", "-1");
+			button.addEventListener('keydown', (event) => {
+				if (event.key === ' ' || event.key === 'Spacebar') {
+					event.preventDefault(); 
+				}
+			});
+
 			containerKeyboard.appendChild(button);
 		});
 	};
@@ -186,7 +193,7 @@ const createGame = () => {
 		const btnStart = currentBtn[0].style.display = "none";
 		const btnRepeat = currentBtn[1].style.display = "flex";
 		const btnNext = currentBtn[2].style.display = "flex";
-		console.log("Игра началась!"); // Вывод начала игры
+		console.log("Игра началась!");
 
 		pressBtnTolockLevel();
 	})
@@ -207,7 +214,6 @@ const createGame = () => {
 
 		const handleKeyDown = (event) => {
 			const keyCode = getKeyCode(event.code);
-			console.log(keyCode);
 			buttonsKey.forEach(button => {
 				if (button.textContent.toUpperCase() === keyCode) {
 					button.classList.add("active");
@@ -217,7 +223,6 @@ const createGame = () => {
 
 		const handleKeyUp = (event) => {
 			const keyCode = getKeyCode(event.code);
-			console.log(keyCode);
 			buttonsKey.forEach(button => {
 				if (button.textContent.toUpperCase() === keyCode) {
 					button.classList.remove("active");
@@ -304,7 +309,6 @@ const createGame = () => {
 		showSequence(currentSequence);
 		updateRoundCounter();
     currentRound++;
-		updateOutputResult(currentSequence);
     currentBtn[1].disabled = false;
     currentBtn[1].classList.remove("disabled");
 
