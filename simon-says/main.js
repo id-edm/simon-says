@@ -70,6 +70,7 @@ const createGame = () => {
 		levelInput.addEventListener("change", () => {
 			if (levelInput.checked) {
 				currentDescriptionLevel = level.description;
+				console.log(`Уровень выбран: ${level.name}`);
 				updateKeyboard(currentDescriptionLevel);
 				bindKeyboard();
 			}
@@ -120,6 +121,11 @@ const createGame = () => {
 	outputInput.classList.add("output__input");
 	containerOutputResult.appendChild(outputInput);
 
+	const updateOutputResult = (sequence) => {
+    const formattedSequence = sequence.join(' '); 
+    outputInput.value = formattedSequence; 
+};
+
 	// контейнер клавиатуры
 	const containerKeyboard = document.createElement("div")
 	containerKeyboard.classList.add("container__keyboard")
@@ -142,13 +148,20 @@ const createGame = () => {
 	};
 
 	// контейнер счетчика раундов
+	let currentRound = 1; 
+	const maxRounds = 5;
+
 	const containerRoundCounter = document.createElement("div");
 	containerRoundCounter.classList.add("container__round");
 	containerApp.appendChild(containerRoundCounter);
 	const roundCounter = document.createElement("span");
 	roundCounter.classList.add("round__counter");
-	roundCounter.textContent = "Round 1/5";
+	roundCounter.textContent = `Round ${currentRound}/${maxRounds}`;
 	containerRoundCounter.appendChild(roundCounter);
+
+	const updateRoundCounter = () => {
+		roundCounter.textContent = `Round ${currentRound}/${maxRounds}`;
+	};
 
 	// контейнер кнопок
 	const containerControls = document.createElement("div");
@@ -170,9 +183,10 @@ const createGame = () => {
 	currentBtn[0].addEventListener("click", () => {
 		if (isGameStart) return;
 		isGameStart = true;
-		currentBtn[0].style.display = "none";
-		currentBtn[1].style.display = "flex";
-		currentBtn[2].style.display = "flex";
+		const btnStart = currentBtn[0].style.display = "none";
+		const btnRepeat = currentBtn[1].style.display = "flex";
+		const btnNext = currentBtn[2].style.display = "flex";
+		console.log("Игра началась!"); // Вывод начала игры
 
 		pressBtnTolockLevel();
 	})
@@ -216,6 +230,93 @@ const createGame = () => {
 	}
 
 	bindKeyboard();
+
+	const simulateTypingKeyboard = (symbol) => {
+		const buttons = document.querySelectorAll(".keyboard__button");
+		let button;
+
+		for (let i = 0; i < buttons.length; i++) {
+			if (buttons[i].textContent === symbol) {
+				button = buttons[i];
+				break;
+			}
+		}
+
+		if (button) {
+			let startTime = performance.now();
+			let isActive = false;
+
+			const animateKeyPress = (currentTime) => {
+				if (!isActive && currentTime - startTime >= 0) {
+					button.classList.add("active");
+					isActive = true;
+				}
+				if (isActive && currentTime - startTime >= 500) {
+					button.classList.remove("active");
+				}
+				if (isActive && currentTime - startTime >= 500) {
+					return;
+				}
+
+				requestAnimationFrame(animateKeyPress);
+			};
+
+			requestAnimationFrame(animateKeyPress);
+		}
+	};
+
+	const showSequence = (sequence) => {
+		console.log(`Последовательность: ${sequence.join('')}`);
+		let index = 0;
+		const interval = 1000;
+		const startTime = performance.now();
+
+		const displaySymbol = (currentTime) => {
+			if (index < sequence.length) {
+				const elapsed = currentTime - startTime;
+				if (elapsed >= index * interval) {
+					simulateTypingKeyboard(sequence[index], 200);
+					index++;
+				}
+
+				requestAnimationFrame(displaySymbol);
+			}
+		};
+
+		requestAnimationFrame(displaySymbol);
+	};
+ 
+	let currentSequence = [];
+
+	//  функция генерации последовательности
+	const generatorSequence = (symbols, length = 2) => {
+		const sequence = [];
+		
+		for (let i = 0; i < length; i++) {
+			const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+			sequence.push(randomSymbol);
+		}
+		return sequence;
+	};
+
+	currentBtn[0].addEventListener("click", () => {
+		currentSequence = generatorSequence(currentDescriptionLevel);
+		showSequence(currentSequence);
+		updateRoundCounter();
+    currentRound++;
+		updateOutputResult(currentSequence);
+    currentBtn[1].disabled = false;
+    currentBtn[1].classList.remove("disabled");
+
+	});
+
+	currentBtn[1].addEventListener("click", () => {
+		if (currentSequence.length > 0) {
+			showSequence(currentSequence);
+			currentBtn[1].disabled = true;
+			currentBtn[1].classList.add("disabled");
+		}
+	});
 }
 
 createGame();
