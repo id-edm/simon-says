@@ -278,6 +278,7 @@ const createGame = () => {
 	};
 
 	let currentSequence = [];
+	console.log(currentSequence)
 	let userSequence = [];
 
 	//  функция генерации последовательности
@@ -302,11 +303,13 @@ const createGame = () => {
 	document.addEventListener("keydown", (event) => {
 		const inputSymbol = event.key.toUpperCase();
 		if (event.repeat) return;
-		outputInput.value = inputSymbol;
+		if (currentSequence.includes(inputSymbol)) {
+			outputInput.value = inputSymbol; // Отображаем символ в поле, если он в последовательности
+	}
 		handleUserInput(inputSymbol); 
 	});
 
-	document.addEventListener("keyup", (event) => {
+	document.addEventListener("keyup", () => {
 		outputInput.value = '';
 	});
 
