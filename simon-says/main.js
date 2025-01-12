@@ -45,7 +45,8 @@ const createGame = () => {
 	choiceLevel.classList.add("choice__level");
 	containerSettings.appendChild(choiceLevel);
 
-	let isGameStart = false
+	let isGameStart = false;
+	// let isFirstGame = true;
 
 	level.forEach(level => {
 		const inputId = `level-${level.name}`;
@@ -75,6 +76,12 @@ const createGame = () => {
 				bindKeyboard();
 			}
 		})
+		
+		// eсли это первый запуск игры, разрешаем выбирать только "easy"
+		// if (isFirstGame && level.name !== "easy") {
+		// 	levelInput.disabled = true;
+		// 	levelLabel.classList.add("disabled");
+		// }
 	})
 
 	// блокировка выбора уровня при нажатии кнопки start
@@ -190,9 +197,9 @@ const createGame = () => {
 	currentBtn[0].addEventListener("click", () => {
 		if (isGameStart) return;
 		isGameStart = true;
-		const btnStart = currentBtn[0].style.display = "none";
-		const btnRepeat = currentBtn[1].style.display = "flex";
-		const btnNext = currentBtn[2].style.display = "flex";
+		currentBtn[0].style.display = "none";
+		currentBtn[1].style.display = "flex";
+		currentBtn[2].style.display = "flex";
 		console.log("Игра началась!");
 
 		pressBtnTolockLevel();
@@ -270,6 +277,69 @@ const createGame = () => {
 		}
 	};
 
+	let currentSequence = [];
+	let userSequence = [];
+
+	//  функция генерации последовательности
+	const generatorSequence = (symbols, length = 2) => {
+		const sequence = [];
+		
+		for (let i = 0; i < length; i++) {
+			const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+			sequence.push(randomSymbol);
+		}
+		return sequence;
+	};
+
+	const handleUserInput = (inputSymbol) => {
+		userSequence.push(inputSymbol);
+		console.log(`Введённая последовательность: ${userSequence.join('')}`);
+		if (userSequence.length === currentSequence.length) {
+			checkSequence();
+		}
+	};
+
+	document.addEventListener("keydown", (event) => {
+		const inputSymbol = event.key.toUpperCase();
+		if (event.repeat) return;
+		outputInput.value = inputSymbol;
+		handleUserInput(inputSymbol); 
+	});
+
+	document.addEventListener("keyup", (event) => {
+		outputInput.value = '';
+	});
+
+	const checkSequence = () => {
+    if (JSON.stringify(currentSequence) === JSON.stringify(userSequence)) {
+        // "Правильно! Последовательность совпала!"
+				currentSequence.push(...generatorSequence(currentDescriptionLevel, 2)); 
+        userSequence = [];
+				currentRound++; 
+        updateRoundCounter(); 
+        showSequence(currentSequence);
+    } else {
+        // "Ошибка! Последовательность не совпала."
+    }
+};
+
+	currentBtn[0].addEventListener("click", () => {
+		currentSequence = generatorSequence(currentDescriptionLevel);
+		showSequence(currentSequence);
+		updateRoundCounter();
+    currentBtn[1].disabled = false;
+    currentBtn[1].classList.remove("disabled");
+
+	});
+
+	currentBtn[1].addEventListener("click", () => {
+		if (currentSequence.length > 0) {
+			showSequence(currentSequence);
+			currentBtn[1].disabled = true;
+			currentBtn[1].classList.add("disabled");
+		}
+	});
+
 	const showSequence = (sequence) => {
 		console.log(`Последовательность: ${sequence.join('')}`);
 		let index = 0;
@@ -290,37 +360,6 @@ const createGame = () => {
 
 		requestAnimationFrame(displaySymbol);
 	};
- 
-	let currentSequence = [];
-
-	//  функция генерации последовательности
-	const generatorSequence = (symbols, length = 2) => {
-		const sequence = [];
-		
-		for (let i = 0; i < length; i++) {
-			const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
-			sequence.push(randomSymbol);
-		}
-		return sequence;
-	};
-
-	currentBtn[0].addEventListener("click", () => {
-		currentSequence = generatorSequence(currentDescriptionLevel);
-		showSequence(currentSequence);
-		updateRoundCounter();
-    currentRound++;
-    currentBtn[1].disabled = false;
-    currentBtn[1].classList.remove("disabled");
-
-	});
-
-	currentBtn[1].addEventListener("click", () => {
-		if (currentSequence.length > 0) {
-			showSequence(currentSequence);
-			currentBtn[1].disabled = true;
-			currentBtn[1].classList.add("disabled");
-		}
-	});
 }
 
 createGame();
