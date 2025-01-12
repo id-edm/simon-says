@@ -182,7 +182,7 @@ const createGame = () => {
 	containerControls.classList.add("container__controls");
 	containerApp.appendChild(containerControls);
 
-	const buttonNames = ["Start", "Repeat Seq", "New Game"];
+	const buttonNames = ["Start", "Repeat Seq","Next", "New Game"];
 	let currentBtn = [];
 
 	buttonNames.forEach(name => {
@@ -199,7 +199,8 @@ const createGame = () => {
 		isGameStart = true;
 		currentBtn[0].style.display = "none";
 		currentBtn[1].style.display = "flex";
-		currentBtn[2].style.display = "flex";
+		currentBtn[2].style.display = "none";
+		currentBtn[3].style.display = "flex";
 		console.log("Игра началась!");
 
 		pressBtnTolockLevel();
@@ -280,10 +281,11 @@ const createGame = () => {
 	let currentSequence = [];
 	console.log(currentSequence)
 	let userSequence = [];
+	let wrongSequences = [];
 
 	//  функция генерации последовательности
 	const generatorSequence = (symbols, length = 2) => {
-		const sequence = [];
+		let sequence = [];
 		
 		for (let i = 0; i < length; i++) {
 			const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
@@ -304,7 +306,7 @@ const createGame = () => {
 		const inputSymbol = event.key.toUpperCase();
 		if (event.repeat) return;
 		if (currentSequence.includes(inputSymbol)) {
-			outputInput.value = inputSymbol; // Отображаем символ в поле, если он в последовательности
+			outputInput.value = inputSymbol;
 	}
 		handleUserInput(inputSymbol); 
 	});
@@ -317,22 +319,38 @@ const createGame = () => {
     if (JSON.stringify(currentSequence) === JSON.stringify(userSequence)) {
         // "Правильно! Последовательность совпала!"
 				currentSequence.push(...generatorSequence(currentDescriptionLevel, 2)); 
-        userSequence = [];
-				currentRound++; 
-        updateRoundCounter(); 
-        showSequence(currentSequence);
+				currentBtn[2].style.display = "flex";
+				currentBtn[1].style.display = "none";
+        userSequence = []; 
     } else {
-        // "Ошибка! Последовательность не совпала."
+			wrongSequences.push(userSequence.join(''));
+			console.log(wrongSequences)
+			currentBtn[1].disabled = false;
+    	currentBtn[1].classList.remove("disabled");
     }
 };
+
+	currentBtn[2].addEventListener("click", () => {
+		showSequence(currentSequence);
+		userSequence = [];
+		currentRound++;
+		updateRoundCounter();
+		currentBtn[2].style.display = "none";
+		currentBtn[1].style.display = "flex";
+		currentBtn[1].disabled = false;
+    currentBtn[1].classList.remove("disabled");
+	});
+
+	currentBtn[1].addEventListener("click", () => {
+		wrongSequences = [];
+		userSequence = [];
+		showSequence(currentSequence)
+	});
 
 	currentBtn[0].addEventListener("click", () => {
 		currentSequence = generatorSequence(currentDescriptionLevel);
 		showSequence(currentSequence);
 		updateRoundCounter();
-    currentBtn[1].disabled = false;
-    currentBtn[1].classList.remove("disabled");
-
 	});
 
 	currentBtn[1].addEventListener("click", () => {
