@@ -35,6 +35,14 @@ const createGame = () => {
 	title.textContent = "Simon - Says";
 	containerTitle.appendChild(title);
 
+	const containerSubTitle = document.createElement("div");
+	containerSubTitle.classList.add("container__subtitle");
+	containerApp.appendChild(containerSubTitle);
+	const subtitle = document.createElement("h5");
+	title.classList.add("subtitle");
+	title.textContent = "I didn't manage to finish the app. If possible, please check it a bit later. Thank you for understanding.";
+	containerSubTitle.appendChild(subtitle);
+
 	// конетейнер настроек
 	const containerSettings = document.createElement("div");
 	containerSettings.classList.add("container__settings");
