@@ -1,4 +1,4 @@
-// уровень
+
 const level = [
 	{
 		name: 'easy',
@@ -37,28 +37,20 @@ const sound = {
 
 function playSound(soundName) {
 	const track = sound.tracks.find(track => track.play === soundName);
-
-	if (track) {
 			const audio = new Audio(track.sound);
 			audio.play();
-	} else {
-			console.log('Звук не найден:', soundName);
-	}
 }
 
-// главная функция рендеринга игры
 const createGame = () => {
 
 	const gameLavel = "easy";
 	const selectedLevel = level.find(level => level.name === gameLavel);
 	let currentDescriptionLevel = selectedLevel.description;
 
-	// конетейнер приложения
 	const containerApp = document.createElement("div");
 	containerApp.classList.add("container__app");
 	document.body.appendChild(containerApp);
 
-	// конетейнер заголовка
 	const containerTitle = document.createElement("div");
 	containerTitle.classList.add("container__title");
 	containerApp.appendChild(containerTitle);
@@ -67,26 +59,15 @@ const createGame = () => {
 	title.textContent = "Simon - Says";
 	containerTitle.appendChild(title);
 
-	// const containerSubTitle = document.createElement("div");
-	// containerSubTitle.classList.add("container__subtitle");
-	// containerApp.appendChild(containerSubTitle);
-	// const subtitle = document.createElement("h5");
-	// title.classList.add("subtitle");
-	// title.textContent = "I didn't manage to finish the app. If possible, please check it a bit later. Thank you for understanding.";
-	// containerSubTitle.appendChild(subtitle);
+	console.log("I didn't manage to finish the app. If possible, please check it a bit later. Thank you for understanding.");
 
-	// конетейнер настроек
 	const containerSettings = document.createElement("div");
 	containerSettings.classList.add("container__settings");
 	containerApp.appendChild(containerSettings);
 
-	// выбор уровня
 	const choiceLevel = document.createElement("div");
 	choiceLevel.classList.add("choice__level");
 	containerSettings.appendChild(choiceLevel);
-
-	let isGameStart = false;
-	// let isFirstGame = true;
 
 	level.forEach(level => {
 		const inputId = `level-${level.name}`;
@@ -116,35 +97,43 @@ const createGame = () => {
 				bindKeyboard();
 			}
 		})
-		
+
 		let isFirstGame = true;
-		// eсли это первый запуск игры, разрешаем выбирать только "easy"
 		if (isFirstGame && level.name !== "easy") {
 			levelInput.disabled = true;
 			levelLabel.classList.add("disabled");
 		}
-	})
+});
 
 	// блокировка выбора уровня при нажатии кнопки start
-	const pressBtnTolockLevel = () => {
+	const pressBtnTolockLevel = (isLock) => {
 		const levelInputs = document.querySelectorAll(".level__input");
 		const levelLabels = document.querySelectorAll(".level__label");
-
+	
 		levelInputs.forEach(input => {
-			if (!input.checked) {
-				input.disabled = true;
-				input.classList.add("disabled");
+			if (isLock) {
+				if (!input.checked) {
+					input.disabled = true;
+					input.classList.add("disabled");
+				}
+			} else {
+				input.disabled = false;
+				input.classList.remove("disabled");
 			}
 		});
-
+	
 		levelLabels.forEach(label => {
-			if (!label.previousElementSibling.checked) {
-				label.classList.add("disabled");
+			if (isLock) {
+				if (!label.previousElementSibling.checked) {
+					label.classList.add("disabled");
+				} else {
+					label.classList.remove("disabled");
+				}
 			} else {
 				label.classList.remove("disabled");
 			}
 		});
-	}
+	};
 
 	// контейнер вывода результата
 	const containerOutputResult = document.createElement("div");
@@ -242,8 +231,8 @@ const createGame = () => {
 		currentBtn[1].style.display = "flex";
 		currentBtn[2].style.display = "none";
 		currentBtn[3].style.display = "flex";
-		console.log("Игра началась!");
-		pressBtnTolockLevel();
+		console.log("Game start!");
+		pressBtnTolockLevel(true);
 	})
 
 	// объединение клавиатур
@@ -319,7 +308,6 @@ const createGame = () => {
 	};
 
 	let currentSequence = [];
-	console.log(currentSequence)
 	let userSequence = [];
 	let wrongSequences = [];
 	let sequenceLength = 2;
@@ -337,7 +325,6 @@ const createGame = () => {
 
 	const handleUserInput = (inputSymbol) => {
 		userSequence.push(inputSymbol);
-		console.log(`Введённая последовательность: ${userSequence.join('')}`);
 		if (userSequence.length === currentSequence.length) {
 			checkSequence();
 		}
@@ -354,7 +341,6 @@ const createGame = () => {
         } else {
             outputInput.value = '';
             playSound('game-over');
-            console.log('Ошибка! Неправильная клавиша!');
             userSequence = [];
         }
 
@@ -382,7 +368,6 @@ document.addEventListener("click", () => {
     } else {
 			outputInput.value = '';
 			playSound('game-over');
-			console.log('Ошибка! Неправильная клавиша!');
 			userSequence = [];
 	}
 		playSound('keydown');
@@ -399,7 +384,7 @@ document.addEventListener("keyup", () => {
 
 	const checkSequence = () => {
 		if (JSON.stringify(currentSequence) === JSON.stringify(userSequence)) {
-			console.log("Правильно! Последовательность совпала!");
+			console.log("Right! The sequence matched!");
 			outputInput.value = userSequence.join('');
 			sequenceLength += 2;
 			currentRound = currentRound < 5 ? currentRound + 1 : 5;
@@ -411,7 +396,6 @@ document.addEventListener("keyup", () => {
 			playSound('you-win');
 		} else {
 			wrongSequences.push(userSequence.join(''));
-			console.log(wrongSequences)
 			playSound('game-over');
 		}
 	};
@@ -430,6 +414,7 @@ document.addEventListener("keyup", () => {
 
 	currentBtn[3].addEventListener("click", () => {
     newGame();
+		pressBtnTolockLevel(false);
 });
 
 	currentBtn[1].addEventListener("click", () => {
@@ -446,7 +431,7 @@ document.addEventListener("keyup", () => {
 	});
 
 	const showSequence = (sequence) => {
-		console.log(`Последовательность: ${sequence.join('')}`);
+		console.log(`Subsequence: ${sequence.join('')}`);
 		let index = 0;
 		const interval = 1000;
 		const startTime = performance.now();
