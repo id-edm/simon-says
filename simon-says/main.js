@@ -29,11 +29,22 @@ const sound = {
 			sound: 'assets/sound/game-over.mp3',
 		},
 		{
-			play: 'space',
-			sound: 'assets/sound/space.mp3',
+			play: 'keydown',
+			sound: 'assets/sound/keydown.mp3',
 		},	
 	]
 };
+
+function playSound(soundName) {
+	const track = sound.tracks.find(track => track.play === soundName);
+
+	if (track) {
+			const audio = new Audio(track.sound);
+			audio.play();
+	} else {
+			console.log('Звук не найден:', soundName);
+	}
+}
 
 // главная функция рендеринга игры
 const createGame = () => {
@@ -335,44 +346,44 @@ const createGame = () => {
 	document.addEventListener("keydown", (event) => {
     const inputSymbol = event.key.toUpperCase();
     if (event.repeat) return;
-
-    console.log('Key pressed:', inputSymbol); // Лог для проверки нажатой клавиши
-
     if (currentSequence.includes(inputSymbol)) {
         outputInput.value = inputSymbol;
-    }
+				if (userSequence.length === currentSequence.length) {
+					userSequence = []; 
+			}
+    } else {
+			outputInput.value = '';
+			playSound('game-over');
+			console.log('Ошибка! Неправильная клавиша!');
+			userSequence = [];
+	}
+		playSound('keydown');
     handleUserInput(inputSymbol); 
 });
 
 document.addEventListener("keyup", () => {
-    console.log('userSequence:', userSequence); // Лог для отслеживания userSequence
-    console.log('currentSequence:', currentSequence); // Лог для отслеживания currentSequence
-
     if (JSON.stringify(userSequence) === JSON.stringify(currentSequence)) {
         outputInput.value = userSequence.join('');
+				playSound('you-win');
     } else {
-        console.log('Sequences do not match, not clearing outputInput'); // Лог, если последовательности не совпадают
-        outputInput.value = ''; // Очищаем поле, если последовательности не совпадают
+        outputInput.value = '';
     }
 });
-
 
 	const checkSequence = () => {
 		if (JSON.stringify(currentSequence) === JSON.stringify(userSequence)) {
 			console.log("Правильно! Последовательность совпала!");
 			outputInput.value = userSequence.join('');
 			sequenceLength += 2;
-			
 			currentBtn[2].style.display = "flex";
 			currentBtn[1].style.display = "none";
 			currentRound++;
 		} else {
 			wrongSequences.push(userSequence.join(''));
 			console.log(wrongSequences)
-			currentBtn[1].disabled = false;
-    	currentBtn[1].classList.remove("disabled");
-    }
-};
+			playSound('game-over');
+		}
+	};
 
 	currentBtn[2].addEventListener("click", () => {
 		currentSequence = generatorSequence(currentDescriptionLevel, sequenceLength);
@@ -400,7 +411,6 @@ document.addEventListener("keyup", () => {
 
 	currentBtn[1].addEventListener("click", () => {
 		if (currentSequence.length > 0) {
-			showSequence(currentSequence);
 			currentBtn[1].disabled = true;
 			currentBtn[1].classList.add("disabled");
 		}
@@ -417,6 +427,7 @@ document.addEventListener("keyup", () => {
 				const elapsed = currentTime - startTime;
 				if (elapsed >= index * interval) {
 					simulateTypingKeyboard(sequence[index], 200);
+					playSound('keydown');
 					index++;
 				}
 
