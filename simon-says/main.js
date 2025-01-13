@@ -14,6 +14,27 @@ const level = [
 	}
 ]
 
+const sound = {
+	tracks: [
+		{
+			play: 'start',
+			sound: 'assets/sound/start.mp3',
+		},
+		{
+			play: 'you-win',
+			sound: 'assets/sound/you-win.mp3',
+		},
+		{
+			play: 'game-over',
+			sound: 'assets/sound/game-over.mp3',
+		},
+		{
+			play: 'space',
+			sound: 'assets/sound/space.mp3',
+		},	
+	]
+};
+
 // главная функция рендеринга игры
 const createGame = () => {
 
@@ -312,26 +333,38 @@ const createGame = () => {
 	};
 
 	document.addEventListener("keydown", (event) => {
-		const inputSymbol = event.key.toUpperCase();
-		if (event.repeat) return;
-		if (currentSequence.includes(inputSymbol)) {
-			outputInput.value = inputSymbol;
-	}
-		handleUserInput(inputSymbol); 
-	});
+    const inputSymbol = event.key.toUpperCase();
+    if (event.repeat) return;
 
-	document.addEventListener("keyup", () => {
-		outputInput.value = '';
-	});
+    console.log('Key pressed:', inputSymbol); // Лог для проверки нажатой клавиши
+
+    if (currentSequence.includes(inputSymbol)) {
+        outputInput.value = inputSymbol;
+    }
+    handleUserInput(inputSymbol); 
+});
+
+document.addEventListener("keyup", () => {
+    console.log('userSequence:', userSequence); // Лог для отслеживания userSequence
+    console.log('currentSequence:', currentSequence); // Лог для отслеживания currentSequence
+
+    if (JSON.stringify(userSequence) === JSON.stringify(currentSequence)) {
+        outputInput.value = userSequence.join('');
+    } else {
+        console.log('Sequences do not match, not clearing outputInput'); // Лог, если последовательности не совпадают
+        outputInput.value = ''; // Очищаем поле, если последовательности не совпадают
+    }
+});
+
 
 	const checkSequence = () => {
 		if (JSON.stringify(currentSequence) === JSON.stringify(userSequence)) {
 			console.log("Правильно! Последовательность совпала!");
+			outputInput.value = userSequence.join('');
 			sequenceLength += 2;
-			currentSequence = generatorSequence(currentDescriptionLevel, sequenceLength); 
+			
 			currentBtn[2].style.display = "flex";
 			currentBtn[1].style.display = "none";
-			userSequence = [];
 			currentRound++;
 		} else {
 			wrongSequences.push(userSequence.join(''));
@@ -342,8 +375,10 @@ const createGame = () => {
 };
 
 	currentBtn[2].addEventListener("click", () => {
+		currentSequence = generatorSequence(currentDescriptionLevel, sequenceLength);
 		showSequence(currentSequence);
 		userSequence = [];
+		outputInput.value = '';
 		updateRoundCounter();
 		currentBtn[2].style.display = "none";
 		currentBtn[1].style.display = "flex";
