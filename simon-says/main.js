@@ -347,8 +347,6 @@ const createGame = () => {
 	document.querySelectorAll(".keyboard__button").forEach(button => {
     button.addEventListener("click", (event) => {
         const inputSymbol = event.target.textContent.toUpperCase();
-        // if (!isInputAllowed) return; 
-
         if (currentSequence.includes(inputSymbol)) {
 					outputInput.value = inputSymbol;
 					if (userSequence.length === currentSequence.length) {
@@ -407,9 +405,12 @@ document.addEventListener("keyup", () => {
 			console.log("Правильно! Последовательность совпала!");
 			outputInput.value = userSequence.join('');
 			sequenceLength += 2;
-			currentBtn[2].style.display = "flex";
-			currentBtn[1].style.display = "none";
-			currentRound++;
+			currentRound = currentRound < 5 ? currentRound + 1 : 5;
+			currentBtn[2].style.display = currentRound < 5 ? "flex" : "none";
+			currentBtn[1].style.display = currentRound < 5 ? "none" : "flex";
+			if (currentRound === 5) {
+				currentBtn[1].classList.add("disabled");
+			}
 		} else {
 			wrongSequences.push(userSequence.join(''));
 			console.log(wrongSequences)
