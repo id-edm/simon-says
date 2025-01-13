@@ -236,14 +236,13 @@ const createGame = () => {
 	})
 
 	currentBtn[0].addEventListener("click", () => {
-		if (isGameStart) return;
-		isGameStart = true;
+		currentSequence = generatorSequence(currentDescriptionLevel);
+		showSequence(currentSequence)
 		currentBtn[0].style.display = "none";
 		currentBtn[1].style.display = "flex";
 		currentBtn[2].style.display = "none";
 		currentBtn[3].style.display = "flex";
 		console.log("Игра началась!");
-
 		pressBtnTolockLevel();
 	})
 
@@ -367,7 +366,6 @@ const createGame = () => {
 document.addEventListener("click", () => {
 	if (JSON.stringify(userSequence) === JSON.stringify(currentSequence)) {
 			outputInput.value = userSequence.join('');
-			playSound('you-win');
 	} else {
 			outputInput.value = '';
 	}
@@ -394,7 +392,6 @@ document.addEventListener("click", () => {
 document.addEventListener("keyup", () => {
     if (JSON.stringify(userSequence) === JSON.stringify(currentSequence)) {
         outputInput.value = userSequence.join('');
-				playSound('you-win');
     } else {
         outputInput.value = '';
     }
@@ -411,6 +408,7 @@ document.addEventListener("keyup", () => {
 			if (currentRound === 5) {
 				currentBtn[1].classList.add("disabled");
 			}
+			playSound('you-win');
 		} else {
 			wrongSequences.push(userSequence.join(''));
 			console.log(wrongSequences)
@@ -430,16 +428,14 @@ document.addEventListener("keyup", () => {
 		currentBtn[1].classList.remove("disabled");
 	});
 
+	currentBtn[3].addEventListener("click", () => {
+    newGame();
+});
+
 	currentBtn[1].addEventListener("click", () => {
 		wrongSequences = [];
 		userSequence = [];
 		showSequence(currentSequence)
-	});
-
-	currentBtn[0].addEventListener("click", () => {
-		currentSequence = generatorSequence(currentDescriptionLevel);
-		showSequence(currentSequence);
-		updateRoundCounter();
 	});
 
 	currentBtn[1].addEventListener("click", () => {
@@ -470,6 +466,20 @@ document.addEventListener("keyup", () => {
 
 		requestAnimationFrame(displaySymbol);
 	};
+
+	function newGame() {
+		sequenceLength = 2
+		userSequence = [];
+		currentSequence = [];
+		outputInput.value = '';
+		currentRound = 1;
+		updateRoundCounter();
+		currentBtn[0].style.display = "flex";
+		currentBtn[1].style.display = "none";
+		currentBtn[1].classList.remove("disabled");
+		currentBtn[2].style.display = "none";
+		currentBtn[3].style.display = "none";
+	}
 }
 
 createGame();
