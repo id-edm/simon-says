@@ -35,13 +35,13 @@ const createGame = () => {
 	title.textContent = "Simon - Says";
 	containerTitle.appendChild(title);
 
-	const containerSubTitle = document.createElement("div");
-	containerSubTitle.classList.add("container__subtitle");
-	containerApp.appendChild(containerSubTitle);
-	const subtitle = document.createElement("h5");
-	title.classList.add("subtitle");
-	title.textContent = "I didn't manage to finish the app. If possible, please check it a bit later. Thank you for understanding.";
-	containerSubTitle.appendChild(subtitle);
+	// const containerSubTitle = document.createElement("div");
+	// containerSubTitle.classList.add("container__subtitle");
+	// containerApp.appendChild(containerSubTitle);
+	// const subtitle = document.createElement("h5");
+	// title.classList.add("subtitle");
+	// title.textContent = "I didn't manage to finish the app. If possible, please check it a bit later. Thank you for understanding.";
+	// containerSubTitle.appendChild(subtitle);
 
 	// конетейнер настроек
 	const containerSettings = document.createElement("div");
@@ -290,6 +290,7 @@ const createGame = () => {
 	console.log(currentSequence)
 	let userSequence = [];
 	let wrongSequences = [];
+	let sequenceLength = 2;
 
 	//  функция генерации последовательности
 	const generatorSequence = (symbols, length = 2) => {
@@ -324,13 +325,15 @@ const createGame = () => {
 	});
 
 	const checkSequence = () => {
-    if (JSON.stringify(currentSequence) === JSON.stringify(userSequence)) {
-        // "Правильно! Последовательность совпала!"
-				currentSequence.push(...generatorSequence(currentDescriptionLevel, 2)); 
-				currentBtn[2].style.display = "flex";
-				currentBtn[1].style.display = "none";
-        userSequence = []; 
-    } else {
+		if (JSON.stringify(currentSequence) === JSON.stringify(userSequence)) {
+			console.log("Правильно! Последовательность совпала!");
+			sequenceLength += 2;
+			currentSequence = generatorSequence(currentDescriptionLevel, sequenceLength); 
+			currentBtn[2].style.display = "flex";
+			currentBtn[1].style.display = "none";
+			userSequence = [];
+			currentRound++;
+		} else {
 			wrongSequences.push(userSequence.join(''));
 			console.log(wrongSequences)
 			currentBtn[1].disabled = false;
@@ -341,12 +344,11 @@ const createGame = () => {
 	currentBtn[2].addEventListener("click", () => {
 		showSequence(currentSequence);
 		userSequence = [];
-		currentRound++;
 		updateRoundCounter();
 		currentBtn[2].style.display = "none";
 		currentBtn[1].style.display = "flex";
 		currentBtn[1].disabled = false;
-    currentBtn[1].classList.remove("disabled");
+		currentBtn[1].classList.remove("disabled");
 	});
 
 	currentBtn[1].addEventListener("click", () => {
