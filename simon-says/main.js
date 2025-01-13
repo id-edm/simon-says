@@ -117,11 +117,12 @@ const createGame = () => {
 			}
 		})
 		
+		let isFirstGame = true;
 		// eсли это первый запуск игры, разрешаем выбирать только "easy"
-		// if (isFirstGame && level.name !== "easy") {
-		// 	levelInput.disabled = true;
-		// 	levelLabel.classList.add("disabled");
-		// }
+		if (isFirstGame && level.name !== "easy") {
+			levelInput.disabled = true;
+			levelLabel.classList.add("disabled");
+		}
 	})
 
 	// блокировка выбора уровня при нажатии кнопки start
@@ -342,6 +343,37 @@ const createGame = () => {
 			checkSequence();
 		}
 	};
+
+	document.querySelectorAll(".keyboard__button").forEach(button => {
+    button.addEventListener("click", (event) => {
+        const inputSymbol = event.target.textContent.toUpperCase();
+        // if (!isInputAllowed) return; 
+
+        if (currentSequence.includes(inputSymbol)) {
+					outputInput.value = inputSymbol;
+					if (userSequence.length === currentSequence.length) {
+						userSequence = []; 
+				}
+        } else {
+            outputInput.value = '';
+            playSound('game-over');
+            console.log('Ошибка! Неправильная клавиша!');
+            userSequence = [];
+        }
+
+        playSound('keydown');
+        handleUserInput(inputSymbol);
+    });
+});
+
+document.addEventListener("click", () => {
+	if (JSON.stringify(userSequence) === JSON.stringify(currentSequence)) {
+			outputInput.value = userSequence.join('');
+			playSound('you-win');
+	} else {
+			outputInput.value = '';
+	}
+});
 
 	document.addEventListener("keydown", (event) => {
     const inputSymbol = event.key.toUpperCase();
