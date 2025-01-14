@@ -375,18 +375,35 @@ document.addEventListener("click", () => {
     handleUserInput(inputSymbol); 
 });
 
-document.addEventListener("keyup", () => {
-    if (JSON.stringify(userSequence) === JSON.stringify(currentSequence)) {
-        outputInput.value = userSequence.join('');
-    } else {
-        outputInput.value = '';
-    }
-});
+	const lockKeyboard = () => {
+		const lockKey = document.querySelector(".container__keyboard")
+		lockKey.classList.add("disabled");
+	}
+
+	const unlockKeyboard = () => {
+		const lockKey = document.querySelector(".container__keyboard")
+		lockKey.classList.remove("disabled");
+	}
+
+	document.addEventListener("keyup", () => {
+		if (JSON.stringify(userSequence) === JSON.stringify(currentSequence)) {
+			lockKeyboard ()
+			outputInput.value = userSequence.join('');
+		} else {
+			outputInput.value = '';
+      outputInput.style.backgroundColor = ''; 
+		}
+	});
+
 
 	const checkSequence = () => {
 		if (JSON.stringify(currentSequence) === JSON.stringify(userSequence)) {
 			console.log("Right! The sequence matched!");
 			outputInput.value = userSequence.join('');
+			setTimeout(() => {
+				outputInput.style.backgroundColor = 'green';
+				outputInput.value = 'The sequence is correct!';
+			}, 500);
 			sequenceLength += 2;
 			currentRound = currentRound < 5 ? currentRound + 1 : 5;
 			currentBtn[2].style.display = currentRound < 5 ? "flex" : "none";
@@ -407,13 +424,17 @@ document.addEventListener("keyup", () => {
 		userSequence = [];
 		outputInput.value = '';
 		updateRoundCounter();
+		unlockKeyboard()
 		currentBtn[2].style.display = "none";
 		currentBtn[1].style.display = "flex";
 		currentBtn[1].disabled = false;
 		currentBtn[1].classList.remove("disabled");
+		outputInput.style.backgroundColor = '';
 	});
 
 	currentBtn[3].addEventListener("click", () => {
+		unlockKeyboard()
+		outputInput.style.backgroundColor = '';
     newGame();
 		pressBtnTolockLevel(false);
 });
@@ -422,12 +443,14 @@ document.addEventListener("keyup", () => {
 		wrongSequences = [];
 		userSequence = [];
 		showSequence(currentSequence)
+		
 	});
 
 	currentBtn[1].addEventListener("click", () => {
 		if (currentSequence.length > 0) {
 			currentBtn[1].disabled = true;
 			currentBtn[1].classList.add("disabled");
+			outputInput.style.backgroundColor = '';
 		}
 	});
 
