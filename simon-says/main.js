@@ -435,22 +435,43 @@ document.addEventListener("keyup", () => {
 		let index = 0;
 		const interval = 1000;
 		const startTime = performance.now();
-
+		const sequenceContainer = document.getElementById('sequence');
+		sequenceContainer.textContent = ''; 
+	
+		disablePage();
+	
 		const displaySymbol = (currentTime) => {
 			if (index < sequence.length) {
 				const elapsed = currentTime - startTime;
 				if (elapsed >= index * interval) {
+					sequenceContainer.textContent += sequence[index];
 					simulateTypingKeyboard(sequence[index], 200);
 					playSound('keydown');
 					index++;
 				}
-
+	
 				requestAnimationFrame(displaySymbol);
+			} else {
+				setTimeout(() => {
+					enablePage();
+				}, 1000);
 			}
 		};
-
+	
 		requestAnimationFrame(displaySymbol);
 	};
+	
+	function disablePage() {
+		const elements = document.querySelectorAll('button, input, select, textarea, a');
+		elements.forEach(el => el.disabled = true);
+		document.body.classList.add('disabled');
+	}
+
+	function enablePage() {
+		const elements = document.querySelectorAll('button, input, select, textarea, a');
+		elements.forEach(el => el.disabled = false);
+		document.body.classList.remove('disabled');
+	}
 
 	function newGame() {
 		sequenceLength = 2
