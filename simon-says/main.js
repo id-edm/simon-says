@@ -460,7 +460,7 @@ document.addEventListener("click", () => {
 		const interval = 1000;
 		const startTime = performance.now();
 		const sequenceContainer = document.getElementById('sequence');
-		sequenceContainer.textContent = ''; 
+		sequenceContainer.textContent = ''
 	
 		disablePage();
 	

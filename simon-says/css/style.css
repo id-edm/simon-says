@@ -72,12 +72,18 @@ body {
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  padding: 50px;
+  padding: 20px;
+}
+
+.container__title {
+  display: flex;
+  justify-content: center;
 }
 
 .title {
   font-family: Playwrite;
   font-size: 55px;
+  text-align: center;
 }
 
 .container__keyboard {
@@ -86,7 +92,6 @@ body {
   align-items: center;
   gap: 15px;
   flex-wrap: wrap;
-  min-height: 230px;
 }
 
 .choice__level {
@@ -130,11 +135,6 @@ body {
   transition: 0.2s ease;
 }
 
-.level__label:hover {
-  background-color: #76760d;
-  color: #000000;
-}
-
 .level__label:active {
   background-color: #c0930c;
   color: #e6e4e4;
@@ -169,11 +169,6 @@ input[type = radio]:checked + label {
   box-shadow: 0 4px #648703ad;
   transition: 0.1s ease;
   outline: none;
-}
-
-.keyboard__button:hover {
-  background-color: #76760d;
-  color: #000000;
 }
 
 .keyboard__button:active {
@@ -218,11 +213,6 @@ input[type = radio]:checked + label {
   outline: none;
 }
 
-.controls__button:hover {
-  background-color: #76760d;
-  color: #000000;
-}
-
 .controls__button:active {
   background-color: #c0930c;
   color: #e6e4e4;
@@ -235,4 +225,38 @@ input[type = radio]:checked + label {
   color: #e6e4e4;
   box-shadow: 0 0 #648703ad;
   transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .level__label:hover {
+    background-color: #76760d;
+    color: #000000;
+  }
+
+  .controls__button:hover {
+    background-color: #76760d;
+    color: #000000;
+  }
+
+  .keyboard__button:hover {
+    background-color: #76760d;
+    color: #000000;
+  }
+}
+
+@media (max-width: 420px) {
+  .level__label {
+    font-size: 16px;
+    padding: 8px 15px;
+  }
+
+  .output__result {
+    width: 280px;
+  }
+
+  .keyboard__button {
+    width: 45px;
+    height: 45px;
+  }
 }
