@@ -173,7 +173,7 @@ const createGame = () => {
 		symbols.forEach(symbol => {
 			const button = document.createElement("button");
 			button.textContent = symbol;
-			button.classList.add("keyboard__button", "btn-reset");
+			button.classList.add("keyboard__button", "btn-reset", "lock-btn");
 			button.setAttribute("tabindex", "-1");
 			button.addEventListener('keydown', (event) => {
 				if (event.key === ' ' || event.key === 'Spacebar') {
@@ -209,7 +209,7 @@ const createGame = () => {
 
 	// контейнер кнопок
 	const containerControls = document.createElement("div");
-	containerControls.classList.add("container__controls");
+	containerControls.classList.add("container__controls", "lock-btn");
 	containerApp.appendChild(containerControls);
 
 	const buttonNames = ["Start", "Repeat Seq","Next", "New Game"];
@@ -218,6 +218,9 @@ const createGame = () => {
 	buttonNames.forEach(name => {
 		const button = document.createElement("button");
 		button.classList.add("controls__button", "btn-reset");
+		if (name === "Repeat Seq") {
+			button.id = "repeat-seq";
+		}
 		button.style.display = name === "Start" ? "flex" : "none";
 		button.textContent = name.toUpperCase();
 		containerControls.appendChild(button);
@@ -340,7 +343,6 @@ const createGame = () => {
 				}
         } else {
             outputInput.value = '';
-            playSound('game-over');
             userSequence = [];
         }
 
@@ -367,7 +369,6 @@ document.addEventListener("click", () => {
 			}
     } else {
 			outputInput.value = '';
-			playSound('game-over');
 			userSequence = [];
 	}
 		playSound('keydown');
@@ -462,15 +463,17 @@ document.addEventListener("keyup", () => {
 	};
 	
 	function disablePage() {
-		const elements = document.querySelectorAll('button, input, select, textarea, a');
-		elements.forEach(el => el.disabled = true);
-		document.body.classList.add('disabled');
+		const elementsLock = document.querySelectorAll(".lock-btn");
+		elementsLock.forEach(el => {
+			el.classList.add('disabled');
+		});
 	}
-
+	
 	function enablePage() {
-		const elements = document.querySelectorAll('button, input, select, textarea, a');
-		elements.forEach(el => el.disabled = false);
-		document.body.classList.remove('disabled');
+		const elementsLock = document.querySelectorAll(".lock-btn");
+		elementsLock.forEach(el => {
+			el.classList.remove('disabled');
+		});
 	}
 
 	function newGame() {
@@ -480,6 +483,7 @@ document.addEventListener("keyup", () => {
 		outputInput.value = '';
 		currentRound = 1;
 		updateRoundCounter();
+		currentBtn[1].disabled = false;
 		currentBtn[0].style.display = "flex";
 		currentBtn[1].style.display = "none";
 		currentBtn[1].classList.remove("disabled");
