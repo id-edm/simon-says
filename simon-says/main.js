@@ -212,7 +212,6 @@ const createGame = () => {
                 outputInput.value = '';
                 userSequence = [];
             }
-            playSound('keydown');
             handleUserInput(inputSymbol);
         });
     });
@@ -373,7 +372,6 @@ const createGame = () => {
             userSequence = [];
         }
 
-        playSound('keydown');
         handleUserInput(inputSymbol);
     });
 });
@@ -398,7 +396,6 @@ document.addEventListener("click", () => {
 			outputInput.value = ""
 			userSequence = []
 		}
-		playSound("keydown")
 		handleUserInput(inputSymbol)
 	})
 
@@ -417,7 +414,6 @@ document.addEventListener("click", () => {
 				outputInput.value = ""
 				userSequence = []
 			}
-			playSound("keydown")
 		}
 	})
 
@@ -466,7 +462,6 @@ document.addEventListener("click", () => {
 			playSound('you-win');
 		} else {
 			wrongSequences.push(userSequence.join(''));
-			playSound('game-over');
 		}
 	};
 
