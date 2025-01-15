@@ -14,6 +14,16 @@ const level = [
 	}
 ]
 
+const keyMap = {
+	"й": "q", "ц": "w", "у": "e", "к": "r", "е": "t", "н": "y", "г": "u", "ш": "i", "щ": "o", "з": "p",
+	"ф": "a", "ы": "s", "в": "d", "а": "f", "п": "g", "р": "h", "о": "j", "л": "k", "д": "l", "я": "z",
+	"ч": "x", "с": "c", "м": "v", "и": "b", "т": "n", "ь": "m",
+};
+
+function normalizeInput(input) {
+	return keyMap[input.toLowerCase()] || input.toLowerCase();
+};
+
 const sound = {
 	tracks: [
 		{
@@ -89,7 +99,7 @@ const createGame = () => {
 		levelLabel.classList.add("level__label");
 		choiceLevel.appendChild(levelLabel);
 
-		levelInput.addEventListener("change", () => {
+		levelInput.addEventListener("click", () => {
 			if (levelInput.checked) {
 				currentDescriptionLevel = level.description;
 				console.log(`Уровень выбран: ${level.name}`);
@@ -188,8 +198,25 @@ const createGame = () => {
 	createKeyboardButtons(currentDescriptionLevel);
 	
 	const updateKeyboard = (symbols) => {
-		createKeyboardButtons(symbols);
-	};
+    createKeyboardButtons(symbols);
+    bindKeyboard();
+    document.querySelectorAll(".keyboard__button").forEach(button => {
+        button.addEventListener("click", (event) => {
+            const inputSymbol = event.target.textContent.toUpperCase();
+            if (currentSequence.includes(inputSymbol)) {
+                outputInput.value = inputSymbol;
+                if (userSequence.length === currentSequence.length) {
+                    userSequence = [];
+                }
+            } else {
+                outputInput.value = '';
+                userSequence = [];
+            }
+            playSound('keydown');
+            handleUserInput(inputSymbol);
+        });
+    });
+};
 
 	// контейнер счетчика раундов
 	let currentRound = 1; 
@@ -359,21 +386,46 @@ document.addEventListener("click", () => {
 	}
 });
 
-	document.addEventListener("keydown", (event) => {
-    const inputSymbol = event.key.toUpperCase();
-    if (event.repeat) return;
-    if (currentSequence.includes(inputSymbol)) {
-        outputInput.value = inputSymbol;
-				if (userSequence.length === currentSequence.length) {
-					userSequence = []; 
+	document.addEventListener("keydown", event => {
+		const inputSymbol = normalizeInput(event.key).toUpperCase()
+		if (event.repeat) return
+		if (currentSequence.includes(inputSymbol)) {
+			outputInput.value = inputSymbol
+			if (userSequence.length === currentSequence.length) {
+				userSequence = []
 			}
-    } else {
-			outputInput.value = '';
-			userSequence = [];
-	}
-		playSound('keydown');
-    handleUserInput(inputSymbol); 
-});
+		} else {
+			outputInput.value = ""
+			userSequence = []
+		}
+		playSound("keydown")
+		handleUserInput(inputSymbol)
+	})
+
+	document.addEventListener("mousedown", event => {
+		if (event.target.classList.contains("keyboard__button")) {
+			const inputSymbol = event.target.textContent.toUpperCase()
+			if (!inputSymbol) return
+
+			if (currentSequence.includes(inputSymbol)) {
+				outputInput.value = inputSymbol
+
+				if (userSequence.length === currentSequence.length) {
+					userSequence = []
+				}
+			} else {
+				outputInput.value = ""
+				userSequence = []
+			}
+			playSound("keydown")
+		}
+	})
+
+	document.addEventListener("mouseup", event => {
+		if (event.target.classList.contains("keyboard__button")) {
+			outputInput.value = ""
+		}
+	})
 
 	const lockKeyboard = () => {
 		const lockKey = document.querySelector(".container__keyboard")
@@ -403,7 +455,7 @@ document.addEventListener("click", () => {
 			setTimeout(() => {
 				outputInput.style.backgroundColor = 'green';
 				outputInput.value = 'The sequence is correct!';
-			}, 500);
+			}, 1000);
 			sequenceLength += 2;
 			currentRound = currentRound < 5 ? currentRound + 1 : 5;
 			currentBtn[2].style.display = currentRound < 5 ? "flex" : "none";
