@@ -69,8 +69,6 @@ const createGame = () => {
 	title.textContent = "Simon - Says";
 	containerTitle.appendChild(title);
 
-	console.log("I didn't manage to finish the app. If possible, please check it a bit later. Thank you for understanding.");
-
 	const containerSettings = document.createElement("div");
 	containerSettings.classList.add("container__settings");
 	containerApp.appendChild(containerSettings);
@@ -102,7 +100,6 @@ const createGame = () => {
 		levelInput.addEventListener("click", () => {
 			if (levelInput.checked) {
 				currentDescriptionLevel = level.description;
-				console.log(`Уровень выбран: ${level.name}`);
 				updateKeyboard(currentDescriptionLevel);
 				bindKeyboard();
 			}
