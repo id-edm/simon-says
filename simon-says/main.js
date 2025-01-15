@@ -105,11 +105,11 @@ const createGame = () => {
 			}
 		})
 
-		let isFirstGame = true;
-		if (isFirstGame && level.name !== "easy") {
-			levelInput.disabled = true;
-			levelLabel.classList.add("disabled");
-		}
+		// let isFirstGame = true;
+		// if (isFirstGame && level.name !== "easy") {
+		// 	levelInput.disabled = true;
+		// 	levelLabel.classList.add("disabled");
+		// }
 });
 
 	// блокировка выбора уровня при нажатии кнопки start
@@ -447,16 +447,16 @@ document.addEventListener("click", () => {
 			outputInput.value = userSequence.join('');
 			setTimeout(() => {
 				outputInput.style.backgroundColor = 'green';
-				outputInput.value = 'The sequence is correct!';
-			}, 1000);
+				outputInput.value = currentRound < 6
+					? 'The sequence is correct!' 
+					: 'Victory!';
+					currentBtn[1].classList.add("disabled");
+					playSound('you-win');
+			}, 500);
 			sequenceLength += 2;
-			currentRound = currentRound < 5 ? currentRound + 1 : 5;
-			currentBtn[2].style.display = currentRound < 5 ? "flex" : "none";
-			currentBtn[1].style.display = currentRound < 5 ? "none" : "flex";
-			if (currentRound === 5) {
-				currentBtn[1].classList.add("disabled");
-			}
-			playSound('you-win');
+			currentRound++;
+			currentBtn[2].style.display = currentRound <= 5 ? "flex" : "none";
+			currentBtn[1].style.display = currentRound <= 5 ? "none" : "flex";
 		} else {
 			wrongSequences.push(userSequence.join(''));
 		}
