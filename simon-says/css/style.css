@@ -1,0 +1,262 @@
+@font-face {
+  font-family: Jersey;
+  src: url('../assets/fonts/Jersey.ttf');
+}
+
+@font-face {
+  font-family: Playwrite;
+  src: url('../assets/fonts/Playwrite.ttf');
+}
+
+@font-face {
+  font-family: Titillium;
+  src: url('../assets/fonts/Titillium.ttf');
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.reset-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.btn-reset {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+body {
+  background-color: #e6dddd;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Monocraft;
+  user-select: none;
+}
+
+.container__app {
+  max-width: 800px;
+  height: 100vh;
+  border-radius: 50px;
+  display: flex;
+  gap: 35px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.container__title {
+  display: flex;
+  justify-content: center;
+}
+
+.title {
+  font-family: Playwrite;
+  font-size: 55px;
+  text-align: center;
+}
+
+.container__keyboard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.choice__level {
+  display: flex;
+  gap: 15px;
+}
+
+.output__result {
+  display: flex;
+  width: 330px;
+}
+
+.output__input {
+  text-align: center;
+  font-family: Titillium;
+  border: none;
+  outline: none;
+  border-radius: 50px;
+  padding: 15px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #000000;
+  background-color: #fff;
+  width: 100%;
+  box-shadow: 0px 0px 15px 0px rgba(34, 60, 80, 0.15) inset;
+  cursor: not-allowed;
+  user-select: none;
+}
+
+.level__label {
+  font-family: Titillium;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: #ffffff;
+  background-color: #000000;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px #648703ad;
+  border-radius: 12px;
+  padding: 12px 20px;
+  transition: 0.2s ease;
+}
+
+.level__label:active {
+  background-color: #c0930c;
+  color: #e6e4e4;
+  transform: scale(0.95);
+  box-shadow: 0 0 #648703ad;
+}
+
+input[type=radio] {
+  display: none;
+}
+
+input[type = radio]:checked + label {
+  background-color: #c0930c;
+  box-shadow: 0 0 #648703ad;
+  pointer-events: none;
+}
+
+.keyboard__button {
+  width: 55px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Titillium;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: #ffffff;
+  background-color: #000000;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 4px #648703ad;
+  transition: 0.1s ease;
+  outline: none;
+}
+
+.keyboard__button:active {
+  background-color: #c0930c;
+  color: #e6e4e4;
+  box-shadow: 0 0 #648703ad;
+  transform: scale(0.95);
+}
+
+.locked .keyboard__button {
+  pointer-events: none;
+  transition: none;
+}
+
+.round__counter {
+  font-size: 20px;
+  font-weight: 600;
+  font-family: Titillium;
+}
+
+.container__controls {
+  display: flex;
+  gap: 15px;
+}
+
+.controls__button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 220px;
+  padding: 15px 35px;
+  font-family: Titillium;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #ffffff;
+  background-color: #000;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px #648703ad;
+  transition: 0.1s ease;
+  outline: none;
+}
+
+.controls__button:active {
+  background-color: #c0930c;
+  color: #e6e4e4;
+  box-shadow: 0 0 #648703ad;
+  transform: scale(0.95);
+}
+
+.keyboard__button.active {
+  background-color: #c0930c;
+  color: #e6e4e4;
+  box-shadow: 0 0 #648703ad;
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .level__label:hover {
+    background-color: #76760d;
+    color: #000000;
+  }
+
+  .controls__button:hover {
+    background-color: #76760d;
+    color: #000000;
+  }
+
+  .keyboard__button:hover {
+    background-color: #76760d;
+    color: #000000;
+  }
+}
+
+@media (max-width: 420px) {
+  .level__label {
+    font-size: 16px;
+    padding: 8px 15px;
+  }
+
+  .output__result {
+    width: 280px;
+  }
+
+  .keyboard__button {
+    width: 45px;
+    height: 45px;
+  }
+}
